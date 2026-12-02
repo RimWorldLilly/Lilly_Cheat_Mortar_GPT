@@ -38,6 +38,7 @@
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
       <turretBurstWarmupTime>0</turretBurstWarmupTime>
       <turretBurstCooldownTime>1</turretBurstCooldownTime>
+      <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
       <turretTopDrawSize>1.45</turretTopDrawSize>
       <ai_combatDangerous>true</ai_combatDangerous>
     </building>
