@@ -78,7 +78,7 @@
     <!-- 통행 판정입니다. PassThroughOnly는 건물이 있어도 폰이 통과할 수 있게 합니다. -->
     <passability>PassThroughOnly</passability>
     <!-- 이동 경로 계산 시 추가되는 경로 비용입니다. -->
-    <pathCost>50</pathCost>
+    <pathCost>0</pathCost>
     <!-- 타일 점유/엄폐 판정에 사용하는 채움 비율입니다. 1.0은 100%입니다. -->
     <fillPercent>1.0</fillPercent>
     <!-- 건설할 지형이 만족해야 하는 지지 조건입니다. Light는 가벼운 지지 조건입니다. -->
@@ -103,9 +103,9 @@
       <!-- 회전 포신에 사용할 원본 박격포 상단 텍스처 경로입니다. -->
       <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
       <!-- 포탑이 표적을 찾은 뒤 포신 발사를 시작하기 전 대기하는 시간(초)입니다. -->
-      <turretBurstWarmupTime>4.0</turretBurstWarmupTime>
+      <turretBurstWarmupTime>0.0</turretBurstWarmupTime>
       <!-- 발사를 마친 뒤 다음 사격을 시도하기 전 기다리는 시간(초)입니다. -->
-      <turretBurstCooldownTime>28.0</turretBurstCooldownTime>
+      <turretBurstCooldownTime>3.0</turretBurstCooldownTime>
       <!-- 회전 포신 그래픽의 가로/세로 표시 배율입니다. -->
       <turretTopDrawSize>2.0</turretTopDrawSize>
       <!-- AI가 이 포탑을 전투상 위험한 건물로 취급할지 여부입니다. -->
@@ -156,7 +156,7 @@
       <!-- 착탄/폭발에 사용할 피해 유형입니다. Bomb는 폭발 피해 유형입니다. -->
       <damageDef>Bomb</damageDef>
       <!-- 발사체의 비행 속도입니다. -->
-      <speed>41</speed>
+      <speed>200</speed>
       <!-- 폭발 중심으로부터 피해가 퍼지는 반경입니다. -->
       <explosionRadius>3.5</explosionRadius>
       <!-- 벽과 지붕을 넘어가는 박격포식 고각 탄도 발사체로 처리합니다. -->
@@ -217,7 +217,7 @@
       <!-- 시간 경과로 인한 포신 성능 저하율입니다. 0은 성능 저하가 없습니다. -->
       <DeteriorationRate>0</DeteriorationRate>
       <!-- 내부 포신 Thing의 질량입니다. -->
-      <Mass>10</Mass>
+      <Mass>1</Mass>
       <!-- 포신의 가연성입니다. 0은 불이 붙지 않는 값입니다. -->
       <Flammability>0</Flammability>
     </statBases>
@@ -242,7 +242,7 @@
         <!-- 발사할 발사체 Def입니다. 이 항목이 전용 고폭 발사체를 연결합니다. -->
         <defaultProjectile>Lilly_CheatMortarProjectile</defaultProjectile>
         <!-- 포신 Verb 자체의 발사 준비 시간(초)입니다. 포탑 본체의 turretBurstWarmupTime과 별도 설정입니다. -->
-        <warmupTime>4.0</warmupTime>
+        <warmupTime>0.0</warmupTime>
         <!-- 목표 지점에서 벗어나는 강제 빗나감 반경입니다. 0은 별도의 강제 빗나감을 적용하지 않습니다. -->
         <forcedMissRadius>0</forcedMissRadius>
         <!-- 목표와 포탑 사이의 직접 시야(Line of Sight)를 요구하지 않습니다. -->
