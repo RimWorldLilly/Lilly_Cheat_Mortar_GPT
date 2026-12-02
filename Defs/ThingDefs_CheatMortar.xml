@@ -79,6 +79,9 @@
       <RangedWeapon_Cooldown>0.01</RangedWeapon_Cooldown>
       <Mass>10</Mass>
     </statBases>
+    <comps>
+      <li Class="CompProperties_Equippable" />
+    </comps>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
