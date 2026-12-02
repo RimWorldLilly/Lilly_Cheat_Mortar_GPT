@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Separate automatic turret building. Does not modify Turret_Mortar. -->
+  <ThingDef ParentName="BaseTurret">
+    <defName>Lilly_CheatMortar_GPT</defName>
+    <label>치트 자동 박격포 GPT</label>
+    <description>바닐라 박격포를 기반으로 한 치트 자동 포탑. XML Def 전용 실험판.</description>
+
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMortar_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <damageData>
+        <rect>(0.38,0.2,0.56375,0.8)</rect>
+        <cornerTL>Damage/Corner</cornerTL>
+      </damageData>
+    </graphicData>
+
+    <size>(1,1)</size>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <WorkToBuild>1</WorkToBuild>
+      <Mass>1</Mass>
+      <Beauty>20</Beauty>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <designationCategory>Security</designationCategory>
+    <researchPrerequisites>
+      <li>Mortars</li>
+    </researchPrerequisites>
+    <building>
+      <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
+      <turretBurstWarmupTime>0</turretBurstWarmupTime>
+      <turretBurstCooldownTime>1</turretBurstCooldownTime>
+      <turretTopDrawSize>1.45</turretTopDrawSize>
+      <ai_combatDangerous>true</ai_combatDangerous>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>80</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <uiIconScale>0.9</uiIconScale>
+  </ThingDef>
+
+  <!-- Dedicated hidden gun. No shell inventory/reload comp is added. -->
+  <ThingDef ParentName="BaseGun">
+    <defName>Lilly_CheatMortarGun</defName>
+    <label>치트 자동 박격포 포신</label>
+    <description>치트 자동 박격포 전용 포신.</description>
+    <menuHidden>true</menuHidden>
+    <tradeability>Never</tradeability>
+    <weaponTags>
+      <li>TurretGun</li>
+    </weaponTags>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMortar_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.45,1.45)</drawSize>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
+      <RangedWeapon_Cooldown>0.01</RangedWeapon_Cooldown>
+      <Mass>10</Mass>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>false</hasStandardCommand>
+        <defaultProjectile>Bullet_Mortar</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>9999</range>
+        <minRange>0</minRange>
+        <burstShotCount>1</burstShotCount>
+        <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>

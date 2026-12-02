@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Lilly Cheat Mortar</name>
+  <author>Lilly</author>
+  <packageId>Lilly.CheatMortar</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>A standalone cheat auto-turret inspired by the vanilla mortar. XML Def-only prototype.</description>
+</ModMetaData>
