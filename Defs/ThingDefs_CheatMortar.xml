@@ -23,7 +23,7 @@
     <fillPercent>0.4</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <statBases>
-      <MaxHitPoints>180</MaxHitPoints>
+      <MaxHitPoints>1000000</MaxHitPoints>
       <Flammability>0.7</Flammability>
       <WorkToBuild>1</WorkToBuild>
       <Mass>1</Mass>
