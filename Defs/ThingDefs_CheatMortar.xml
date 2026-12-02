@@ -20,7 +20,7 @@
     <size>(1,1)</size>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
-    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <statBases>
       <MaxHitPoints>180</MaxHitPoints>
       <Flammability>0.7</Flammability>
@@ -31,11 +31,9 @@
     <costList>
       <Steel>1</Steel>
     </costList>
-    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <constructionSkillPrerequisite>0</constructionSkillPrerequisite>
     <designationCategory>Security</designationCategory>
-    <researchPrerequisites>
-      <li>Mortars</li>
-    </researchPrerequisites>
+    <researchPrerequisites />
     <building>
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
       <turretBurstWarmupTime>0</turretBurstWarmupTime>
@@ -52,11 +50,7 @@
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Forbiddable"/>
     </comps>
-    <placeWorkers>
-      <li>PlaceWorker_NotUnderRoof</li>
-      <li>PlaceWorker_TurretTop</li>
-      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
-    </placeWorkers>
+    <placeWorkers />
     <uiIconScale>0.9</uiIconScale>
   </ThingDef>
 
