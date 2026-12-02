@@ -41,7 +41,7 @@
       <turretBurstWarmupTime>4</turretBurstWarmupTime>
       <turretBurstCooldownTime>28</turretBurstCooldownTime>
       <turretTopDrawSize>1.45</turretTopDrawSize>
-      <ai_combatDangerous>true</ai_combatDangerous>
+      <ai_combatDangerous>false</ai_combatDangerous>
     </building>
     <comps>
       <li Class="CompProperties_Flickable"/>
