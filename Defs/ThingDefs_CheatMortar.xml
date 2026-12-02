@@ -5,6 +5,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Lilly_CheatMortar_GPT</defName>
     <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
     <label>치트 자동 박격포 GPT</label>
     <description>바닐라 박격포를 기반으로 한 치트 자동 포탑. XML Def 전용 실험판.</description>
 
@@ -20,7 +21,7 @@
 
     <size>(1,1)</size>
     <passability>PassThroughOnly</passability>
-    <fillPercent>0.4</fillPercent>
+    <fillPercent>1.0</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <statBases>
       <MaxHitPoints>1000000</MaxHitPoints>
@@ -28,7 +29,6 @@
       <WorkToBuild>1</WorkToBuild>
       <Mass>1</Mass>
       <Beauty>20</Beauty>
-      <CoverEffectiveness>1</CoverEffectiveness>
     </statBases>
     <costList>
       <Steel>1</Steel>
@@ -40,6 +40,7 @@
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
       <turretBurstWarmupTime>4</turretBurstWarmupTime>
       <turretBurstCooldownTime>28</turretBurstCooldownTime>
+      <turretTopOffset>(0, 0.05)</turretTopOffset>
       <turretTopDrawSize>1.45</turretTopDrawSize>
       <ai_combatDangerous>false</ai_combatDangerous>
     </building>
@@ -48,7 +49,10 @@
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Forbiddable"/>
     </comps>
-    <placeWorkers />
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
     <uiIconScale>0.9</uiIconScale>
   </ThingDef>
 
