@@ -24,10 +24,11 @@
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <statBases>
       <MaxHitPoints>1000000</MaxHitPoints>
-      <Flammability>0.7</Flammability>
+      <Flammability>0</Flammability>
       <WorkToBuild>1</WorkToBuild>
       <Mass>1</Mass>
       <Beauty>20</Beauty>
+      <CoverEffectiveness>1</CoverEffectiveness>
     </statBases>
     <costList>
       <Steel>1</Steel>
@@ -37,15 +38,12 @@
     <researchPrerequisites />
     <building>
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
-      <turretBurstCooldownTime>1</turretBurstCooldownTime>
+      <turretBurstWarmupTime>4</turretBurstWarmupTime>
+      <turretBurstCooldownTime>28</turretBurstCooldownTime>
       <turretTopDrawSize>1.45</turretTopDrawSize>
       <ai_combatDangerous>true</ai_combatDangerous>
     </building>
     <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <basePowerConsumption>80</basePowerConsumption>
-      </li>
       <li Class="CompProperties_Flickable"/>
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Forbiddable"/>
@@ -74,7 +72,7 @@
       <AccuracyShort>1</AccuracyShort>
       <AccuracyMedium>1</AccuracyMedium>
       <AccuracyLong>1</AccuracyLong>
-      <RangedWeapon_Cooldown>0.01</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>28</RangedWeapon_Cooldown>
       <Mass>10</Mass>
     </statBases>
     <verbs>
