@@ -4,6 +4,7 @@
   <!-- Separate automatic turret building. Does not modify Turret_Mortar. -->
   <ThingDef ParentName="BaseTurret">
     <defName>Lilly_CheatMortar_GPT</defName>
+    <thingClass>Building_TurretGun</thingClass>
     <label>치트 자동 박격포 GPT</label>
     <description>바닐라 박격포를 기반으로 한 치트 자동 포탑. XML Def 전용 실험판.</description>
 
