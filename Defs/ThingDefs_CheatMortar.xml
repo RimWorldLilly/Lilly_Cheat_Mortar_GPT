@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Separate automatic turret building. Does not modify Turret_Mortar. -->
+  <!-- Automatic 1x1 mortar turret using the original RimWorld mortar base graphic. -->
   <ThingDef ParentName="BuildingBase">
     <defName>Lilly_CheatMortar_GPT</defName>
+    <label>치트 자동 박격포 GPT</label>
+    <description>바닐라 박격포 그래픽과 포탄을 사용하는 자동 박격포 포탑.</description>
     <thingClass>Building_TurretGun</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
-    <label>치트 자동 박격포 GPT</label>
-    <description>바닐라 박격포를 기반으로 한 치트 자동 포탑. XML Def 전용 실험판.</description>
-
     <graphicData>
       <texPath>Things/Building/Security/TurretMortar_Base</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -17,12 +16,18 @@
         <rect>(0.38,0.2,0.56375,0.8)</rect>
         <cornerTL>Damage/Corner</cornerTL>
       </damageData>
+      <shadowData>
+        <offset>(-0.13,-0.87,-0.1)</offset>
+        <volume>(0.5,0.4,1.05)</volume>
+      </shadowData>
     </graphicData>
-
+    <uiIconPath>Things/Building/Security/TurretMortar_MenuIcon</uiIconPath>
+    <uiIconScale>0.9</uiIconScale>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
     <size>(1,1)</size>
-    <passability>PassThroughOnly</passability>
-    <fillPercent>1.0</fillPercent>
-    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <statBases>
       <MaxHitPoints>1000000</MaxHitPoints>
       <Flammability>0</Flammability>
@@ -30,6 +35,11 @@
       <Mass>1</Mass>
       <Beauty>20</Beauty>
     </statBases>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>1.0</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <costList>
       <Steel>1</Steel>
     </costList>
@@ -38,11 +48,11 @@
     <researchPrerequisites />
     <building>
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
-      <turretBurstWarmupTime>4</turretBurstWarmupTime>
-      <turretBurstCooldownTime>28</turretBurstCooldownTime>
-      <turretTopOffset>(0, 0.05)</turretTopOffset>
-      <turretTopDrawSize>1.45</turretTopDrawSize>
-      <ai_combatDangerous>false</ai_combatDangerous>
+      <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
+      <turretBurstWarmupTime>4.0</turretBurstWarmupTime>
+      <turretBurstCooldownTime>28.0</turretBurstCooldownTime>
+      <turretTopDrawSize>2.0</turretTopDrawSize>
+      <ai_combatDangerous>true</ai_combatDangerous>
     </building>
     <comps>
       <li Class="CompProperties_Flickable"/>
@@ -51,44 +61,76 @@
     </comps>
     <placeWorkers>
       <li>PlaceWorker_TurretTop</li>
-      <li>PlaceWorker_ShowTurretRadius</li>
     </placeWorkers>
-    <uiIconScale>0.9</uiIconScale>
   </ThingDef>
 
-  <!-- Dedicated hidden gun. No shell inventory/reload comp is added. -->
+  <!-- Infinite-ammo projectile. Uses the original high-explosive mortar shell projectile graphic. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Lilly_CheatMortarProjectile</defName>
+    <label>치트 자동 박격포 고폭탄</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <speed>41</speed>
+      <explosionRadius>3.5</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+
+  <!-- Turret gun follows the BaseWeaponTurret pattern; no ChangeableProjectile/reload comp. -->
   <ThingDef ParentName="BaseWeaponTurret">
     <defName>Lilly_CheatMortarGun</defName>
     <label>치트 자동 박격포 포신</label>
-    <description>치트 자동 박격포 전용 포신.</description>
-    <menuHidden>true</menuHidden>
-    <tradeability>None</tradeability>
-    <weaponTags>
-      <li>TurretGun</li>
-    </weaponTags>
+    <description>바닐라 박격포 포신 그래픽을 사용하는 자동 포탑용 포신.</description>
     <graphicData>
       <texPath>Things/Building/Security/TurretMortar_Top</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.45,1.45)</drawSize>
     </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <menuHidden>true</menuHidden>
+    <destroyOnDrop>true</destroyOnDrop>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
     <statBases>
-      <AccuracyTouch>1</AccuracyTouch>
-      <AccuracyShort>1</AccuracyShort>
-      <AccuracyMedium>1</AccuracyMedium>
-      <AccuracyLong>1</AccuracyLong>
-      <RangedWeapon_Cooldown>28</RangedWeapon_Cooldown>
+      <AccuracyTouch>1.0</AccuracyTouch>
+      <AccuracyShort>1.0</AccuracyShort>
+      <AccuracyMedium>1.0</AccuracyMedium>
+      <AccuracyLong>1.0</AccuracyLong>
+      <DeteriorationRate>0</DeteriorationRate>
       <Mass>10</Mass>
+      <Flammability>0</Flammability>
     </statBases>
+    <weaponTags Inherit="false">
+      <li>TurretGun</li>
+      <li>Artillery_BaseDestroyer</li>
+    </weaponTags>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
         <hasStandardCommand>false</hasStandardCommand>
-        <defaultProjectile>Bullet_Mortar</defaultProjectile>
-        <warmupTime>0</warmupTime>
-        <range>9999</range>
+        <defaultProjectile>Lilly_CheatMortarProjectile</defaultProjectile>
+        <warmupTime>4.0</warmupTime>
+        <forcedMissRadius>0</forcedMissRadius>
+        <requireLineOfSight>false</requireLineOfSight>
         <minRange>0</minRange>
+        <range>9999</range>
         <burstShotCount>1</burstShotCount>
-        <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <muzzleFlashScale>16</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
       </li>
     </verbs>
   </ThingDef>
