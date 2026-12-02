@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- Separate automatic turret building. Does not modify Turret_Mortar. -->
-  <ThingDef ParentName="BaseTurret">
+  <ThingDef ParentName="BuildingBase">
     <defName>Lilly_CheatMortar_GPT</defName>
     <thingClass>Building_TurretGun</thingClass>
     <label>치트 자동 박격포 GPT</label>
@@ -39,7 +39,6 @@
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
       <turretBurstWarmupTime>0</turretBurstWarmupTime>
       <turretBurstCooldownTime>1</turretBurstCooldownTime>
-      <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
       <turretTopDrawSize>1.45</turretTopDrawSize>
       <ai_combatDangerous>true</ai_combatDangerous>
     </building>
@@ -57,12 +56,12 @@
   </ThingDef>
 
   <!-- Dedicated hidden gun. No shell inventory/reload comp is added. -->
-  <ThingDef ParentName="BaseGun">
+  <ThingDef ParentName="BaseWeaponTurret">
     <defName>Lilly_CheatMortarGun</defName>
     <label>치트 자동 박격포 포신</label>
     <description>치트 자동 박격포 전용 포신.</description>
     <menuHidden>true</menuHidden>
-    <tradeability>Never</tradeability>
+    <tradeability>None</tradeability>
     <weaponTags>
       <li>TurretGun</li>
     </weaponTags>
@@ -79,9 +78,6 @@
       <RangedWeapon_Cooldown>0.01</RangedWeapon_Cooldown>
       <Mass>10</Mass>
     </statBases>
-    <comps>
-      <li Class="CompProperties_Equippable" />
-    </comps>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
