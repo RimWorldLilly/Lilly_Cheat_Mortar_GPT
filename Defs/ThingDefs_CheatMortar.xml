@@ -37,7 +37,6 @@
     <researchPrerequisites />
     <building>
       <turretGunDef>Lilly_CheatMortarGun</turretGunDef>
-      <turretBurstWarmupTime>0</turretBurstWarmupTime>
       <turretBurstCooldownTime>1</turretBurstCooldownTime>
       <turretTopDrawSize>1.45</turretTopDrawSize>
       <ai_combatDangerous>true</ai_combatDangerous>
