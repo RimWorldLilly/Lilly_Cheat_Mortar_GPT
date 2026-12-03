@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Cheat Mortar</name>
   <author>Lilly</author>
@@ -6,5 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>A standalone cheat auto-turret inspired by the vanilla mortar. XML Def-only prototype.</description>
-</ModMetaData>
+  <description>A standalone cheat auto-turret inspired by the vanilla mortar. XML Def-only prototype.
+
+AI로 만들었고 내가 쓸려고 만든</description>
+<modVersion>1</modVersion></ModMetaData>
