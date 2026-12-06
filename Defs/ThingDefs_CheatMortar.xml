@@ -126,13 +126,22 @@
 
   <!-- 공통 고폭 발사체 설정: 그래픽, 피해량, 속도, 폭발 반경, 효과음 등 -->
 <ThingDef Name="Lilly_CheatMortarProjectileBase" ParentName="BaseBullet" Abstract="True">
-<!-- 두꺼운 지붕에 맞았을 때 재생할 충돌 소리입니다. -->
+    <!-- 착탄 시 폭발 처리를 수행하는 바닐라 발사체 클래스입니다. -->
+    <thingClass>Projectile_Explosive</thingClass>
+    <!-- 날아가는 포탄의 공통 그래픽 설정입니다. -->
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <!-- 곡사/직사에서 공통으로 사용하는 폭발 피해와 비행 설정입니다. -->
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <speed>200</speed>
+      <explosionRadius>3.5</explosionRadius>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-      <!-- 폭발이 발생할 때 재생할 소리입니다. -->
       <soundExplode>MortarBomb_Explode</soundExplode>
-      <!-- 착탄 직전에 재생할 예고 소리입니다. -->
       <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
-      <!-- 비행 중 재생할 주변/비행 소리입니다. -->
       <soundAmbient>MortarRound_Ambient</soundAmbient>
     </projectile>
   </ThingDef>
