@@ -270,4 +270,264 @@
     </verbs>
   </ThingDef>
 
+  <!--
+    직사 자동 박격포 세트입니다.
+    기존 곡사형 Def는 수정하지 않고 별도의 본체/발사체/포신을 추가합니다.
+    flyOverhead=false로 설정하여 고각 비행 및 지붕 위 비행을 사용하지 않습니다.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <!-- 다른 Def에서 이 건물을 참조할 때 사용하는 고유 식별자입니다. -->
+    <defName>Lilly_CheatMortar_Direct_GPT</defName>
+    <!-- 건설 메뉴와 정보창에 표시되는 이름입니다. -->
+    <label>치트 직사 자동 박격포 GPT</label>
+    <!-- 선택했을 때 정보창에 표시되는 설명입니다. -->
+    <description>바닐라 박격포 그래픽과 포탄을 사용하는 직사 자동 박격포 포탑. 산악 지붕의 곡사 제한을 받지 않는 직사 발사 방식.</description>
+    <!-- 자동 조준, 표적 탐색, 포신 회전을 처리하는 바닐라 자동 포탑 클래스입니다. -->
+    <thingClass>Building_TurretGun</thingClass>
+    <!-- 맵 메시에만 고정하지 않고 실시간 렌더링도 사용하여 회전하는 포신을 갱신합니다. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
+
+    <!-- 포탑 바닥/몸체의 그래픽 설정입니다. -->
+    <graphicData>
+      <!-- 게임 원본 박격포 바닥 텍스처 경로입니다. -->
+      <texPath>Things/Building/Security/TurretMortar_Base</texPath>
+      <!-- 한 장의 텍스처를 사용하는 그래픽 방식입니다. -->
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- 바닥 그래픽의 가로(X) 및 세로(Z) 표시 크기입니다. -->
+      <drawSize>(4,4)</drawSize>
+      <!-- 건물 그래픽에서 피해 표시가 적용되는 영역입니다. -->
+      <damageData>
+        <!-- 피해 텍스처가 적용될 영역의 위치와 크기입니다. -->
+        <rect>(0.38,0.2,0.56375,0.8)</rect>
+        <!-- 좌측 상단 모서리에 사용할 피해 텍스처입니다. -->
+        <cornerTL>Damage/Corner</cornerTL>
+      </damageData>
+      <!-- 바닥에 표시되는 그림자 설정입니다. -->
+      <shadowData>
+        <!-- 그림자의 위치 오프셋(X, Y, Z)입니다. -->
+        <offset>(-0.13,-0.87,-0.1)</offset>
+        <!-- 그림자 부피의 크기(X, Y, Z)입니다. -->
+        <volume>(0.5,0.4,1.05)</volume>
+      </shadowData>
+    </graphicData>
+
+    <!-- 건설/선택 UI에서 사용할 별도 아이콘 텍스처입니다. -->
+    <uiIconPath>Things/Building/Security/TurretMortar_MenuIcon</uiIconPath>
+    <!-- UI 아이콘의 표시 배율입니다. -->
+    <uiIconScale>0.9</uiIconScale>
+    <!-- 운반/설치 해제 상태에서 사용할 포장된 건물 Def입니다. -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <!-- 건물 그래픽을 배치할 높이 레이어입니다. -->
+    <altitudeLayer>Building</altitudeLayer>
+    <!-- 적이 이 건물을 훔칠 수 없게 합니다. -->
+    <stealable>false</stealable>
+    <!-- 건설 후 건물 방향을 회전할 수 없게 합니다. -->
+    <rotatable>false</rotatable>
+    <!-- 맵에서 차지하는 타일 크기입니다. 가로 1칸, 세로 1칸입니다. -->
+    <size>(1,1)</size>
+
+    <!-- 건물의 기본 능력치입니다. -->
+    <statBases>
+      <!-- 최대 내구도입니다. -->
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <!-- 가연성입니다. 0은 불이 붙지 않는 값입니다. -->
+      <Flammability>0</Flammability>
+      <!-- 건설 작업량입니다. -->
+      <WorkToBuild>1</WorkToBuild>
+      <!-- 건물의 질량입니다. -->
+      <Mass>1</Mass>
+      <!-- 주변 방의 미관에 더하거나 빼는 값입니다. -->
+      <Beauty>20</Beauty>
+    </statBases>
+
+    <!-- 매 틱 갱신이 필요한 일반 틱 타입입니다. 자동 포탑의 조준/발사 동작에 사용됩니다. -->
+    <tickerType>Normal</tickerType>
+    <!-- 통행 판정입니다. PassThroughOnly는 건물이 있어도 폰이 통과할 수 있게 합니다. -->
+    <passability>PassThroughOnly</passability>
+    <!-- 이동 경로 계산 시 추가되는 경로 비용입니다. -->
+    <pathCost>0</pathCost>
+    <!-- 타일 점유/엄폐 판정에 사용하는 채움 비율입니다. 1.0은 100%입니다. -->
+    <fillPercent>1.0</fillPercent>
+    <!-- 건설할 지형이 만족해야 하는 지지 조건입니다. Light는 가벼운 지지 조건입니다. -->
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+
+    <!-- 건설에 필요한 재료와 수량입니다. -->
+    <costList>
+      <!-- 강철 1개를 요구합니다. -->
+      <Steel>1</Steel>
+    </costList>
+    <!-- 건설에 필요한 건설 기술 최소 레벨입니다. 0은 기술 레벨 제한이 없습니다. -->
+    <constructionSkillPrerequisite>0</constructionSkillPrerequisite>
+    <!-- 건설 메뉴에서 표시될 카테고리입니다. -->
+    <designationCategory>Security</designationCategory>
+    <!-- 연구 선행 조건을 비워 연구 없이 건설할 수 있게 합니다. -->
+    <researchPrerequisites />
+
+    <!-- 자동 포탑 전용 설정입니다. -->
+    <building>
+      <!-- 이 포탑이 실제로 생성해 장착하는 내부 포신/무기 ThingDef입니다. -->
+      <turretGunDef>Lilly_CheatMortarDirectGun</turretGunDef>
+      <!-- 회전 포신에 사용할 원본 박격포 상단 텍스처 경로입니다. -->
+      <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
+      <!-- 포탑이 표적을 찾은 뒤 포신 발사를 시작하기 전 대기하는 시간(초)입니다. -->
+      <turretBurstWarmupTime>0.0</turretBurstWarmupTime>
+      <!-- 발사를 마친 뒤 다음 사격을 시도하기 전 기다리는 시간(초)입니다. -->
+      <turretBurstCooldownTime>3.0</turretBurstCooldownTime>
+      <!-- 회전 포신 그래픽의 가로/세로 표시 배율입니다. -->
+      <turretTopDrawSize>2.0</turretTopDrawSize>
+      <!-- AI가 이 포탑을 전투상 위험한 건물로 취급할지 여부입니다. -->
+      <ai_combatDangerous>true</ai_combatDangerous>
+    </building>
+
+    <!-- 본체에 부착하는 컴포넌트 목록입니다. 전력/전력 거래 컴포넌트는 넣지 않았습니다. -->
+    <comps>
+      <!-- 플레이어가 포탑을 켜고 끌 수 있는 토글 컴포넌트입니다. -->
+      <li Class="CompProperties_Flickable"/>
+      <!-- 고장/수리 시스템의 대상이 되는 컴포넌트입니다. -->
+      <li Class="CompProperties_Breakdownable"/>
+      <!-- 포탑을 금지/허용 상태로 바꿀 수 있게 하는 컴포넌트입니다. -->
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+
+    <!-- 건설 배치 중 추가 미리보기/검사를 그리는 PlaceWorker 목록입니다. -->
+    <placeWorkers>
+      <!-- 건설 청사진/고스트에 회전 포신 그래픽을 함께 표시합니다. 실제 포신 렌더링은 포탑 클래스가 담당합니다. -->
+      <li>PlaceWorker_TurretTop</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 직사 자동 박격포 전용 직사 발사체입니다. -->
+  <ThingDef ParentName="BaseBullet">
+    <!-- 다른 Def에서 발사체를 참조할 때 사용하는 고유 식별자입니다. -->
+    <defName>Lilly_CheatMortarDirectProjectile</defName>
+    <!-- 발사체의 표시 이름입니다. -->
+    <label>치트 직사 자동 박격포 고폭탄</label>
+    <!-- 착탄 시 폭발 처리를 수행하는 바닐라 발사체 클래스입니다. -->
+    <thingClass>Projectile_Explosive</thingClass>
+
+    <!-- 날아가는 포탄의 그래픽 설정입니다. -->
+    <graphicData>
+      <!-- 게임 원본 고폭 박격포탄의 그래픽 텍스처 경로입니다. -->
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <!-- 한 장의 텍스처를 사용하는 그래픽 방식입니다. -->
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- 조명 뒤쪽에서도 투명 효과를 유지하는 셰이더입니다. -->
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+
+    <!-- 발사체가 날아가고 충돌했을 때 적용할 동작 설정입니다. -->
+    <projectile>
+      <!-- 착탄/폭발에 사용할 피해 유형입니다. Bomb는 폭발 피해 유형입니다. -->
+      <damageDef>Bomb</damageDef>
+      <!-- 발사체의 비행 속도입니다. -->
+      <speed>200</speed>
+      <!-- 폭발 중심으로부터 피해가 퍼지는 반경입니다. -->
+      <explosionRadius>3.5</explosionRadius>
+      <!-- 고각 탄도를 사용하지 않는 직사 발사체입니다. 지붕 위로 비행하지 않고 발사 위치와 표적 사이를 직선으로 이동합니다. -->
+      <flyOverhead>false</flyOverhead>
+      <!-- 두꺼운 지붕에 맞았을 때 재생할 충돌 소리입니다. -->
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <!-- 폭발이 발생할 때 재생할 소리입니다. -->
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <!-- 착탄 직전에 재생할 예고 소리입니다. -->
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <!-- 비행 중 재생할 주변/비행 소리입니다. -->
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+
+  <!-- 직사 자동 박격포 전용 포신/무기입니다. -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <!-- 본체의 turretGunDef가 참조하는 포신 Def의 고유 식별자입니다. -->
+    <defName>Lilly_CheatMortarDirectGun</defName>
+    <!-- 포신 Def의 표시 이름입니다. 메뉴에서 숨겨져 있어 일반 무기처럼 표시되지 않습니다. -->
+    <label>치트 직사 자동 박격포 포신</label>
+    <!-- 포신의 설명입니다. -->
+    <description>바닐라 박격포 포신 그래픽을 사용하는 직사 자동 포탑용 포신.</description>
+
+    <!-- 회전 포탑의 포신 텍스처 및 그래픽 유형입니다. 본체의 turretTopGraphicPath와 같은 원본 텍스처를 사용합니다. -->
+    <graphicData>
+      <!-- 게임 원본 박격포 회전 포신 텍스처 경로입니다. -->
+      <texPath>Things/Building/Security/TurretMortar_Top</texPath>
+      <!-- 한 장의 텍스처를 사용하는 그래픽 방식입니다. -->
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+
+    <!-- 포신/무기 상호작용 시 재생하는 소리입니다. -->
+    <soundInteract>Interact_Rifle</soundInteract>
+    <!-- 일반 아이템/무기 메뉴에서 이 포신을 숨깁니다. -->
+    <menuHidden>true</menuHidden>
+    <!-- 포신 Thing이 바닥에 떨어질 때 제거되도록 합니다. -->
+    <destroyOnDrop>true</destroyOnDrop>
+    <!-- 거래 목록에 이 포신이 나타나지 않게 합니다. -->
+    <tradeability>None</tradeability>
+    <!-- 포신 자체에 별도 내구도/HP를 사용하지 않습니다. -->
+    <useHitPoints>false</useHitPoints>
+
+    <!-- 포신/무기의 기본 능력치입니다. -->
+    <statBases>
+      <!-- 매우 가까운 거리에서의 명중률입니다. 1.0은 100%입니다. -->
+      <AccuracyTouch>1.0</AccuracyTouch>
+      <!-- 짧은 거리에서의 명중률입니다. 1.0은 100%입니다. -->
+      <AccuracyShort>1.0</AccuracyShort>
+      <!-- 중간 거리에서의 명중률입니다. 1.0은 100%입니다. -->
+      <AccuracyMedium>1.0</AccuracyMedium>
+      <!-- 먼 거리에서의 명중률입니다. 1.0은 100%입니다. -->
+      <AccuracyLong>1.0</AccuracyLong>
+      <!-- 시간 경과로 인한 포신 성능 저하율입니다. 0은 성능 저하가 없습니다. -->
+      <DeteriorationRate>0</DeteriorationRate>
+      <!-- 내부 포신 Thing의 질량입니다. -->
+      <Mass>1</Mass>
+      <!-- 포신의 가연성입니다. 0은 불이 붙지 않는 값입니다. -->
+      <Flammability>0</Flammability>
+    </statBases>
+
+    <!-- 포탑 무기 태그입니다. Inherit=false는 부모의 태그를 그대로 상속하지 않고 아래 태그만 사용합니다. -->
+    <weaponTags Inherit="false">
+      <!-- 포탑에 장착되는 무기임을 나타내는 태그입니다. -->
+      <li>TurretGun</li>
+      <!-- 포병/박격포 계열 무기로 분류하는 태그입니다. -->
+      <li>Artillery_BaseDestroyer</li>
+    </weaponTags>
+
+    <!-- 발사 동작(Verb) 정의 목록입니다. 이 포신은 아래 Verb 하나로 발사합니다. -->
+    <verbs>
+      <li>
+        <!-- 일반 투사체 발사 방식의 Verb를 사용합니다. -->
+        <verbClass>Verb_Shoot</verbClass>
+        <!-- 발사 중 게임 속도를 정상 속도로 강제하지 않습니다. -->
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <!-- 플레이어가 직접 발사하도록 하는 일반 명령 버튼을 표시하지 않습니다. 자동 조준/발사는 포탑 본체가 처리합니다. -->
+        <hasStandardCommand>false</hasStandardCommand>
+        <!-- 발사할 발사체 Def입니다. 이 항목이 전용 고폭 발사체를 연결합니다. -->
+        <defaultProjectile>Lilly_CheatMortarDirectProjectile</defaultProjectile>
+        <!-- 포신 Verb 자체의 발사 준비 시간(초)입니다. 포탑 본체의 turretBurstWarmupTime과 별도 설정입니다. -->
+        <warmupTime>0.0</warmupTime>
+        <!-- 목표 지점에서 벗어나는 강제 빗나감 반경입니다. 0은 별도의 강제 빗나감을 적용하지 않습니다. -->
+        <forcedMissRadius>0</forcedMissRadius>
+        <!-- 목표와 포탑 사이의 직접 시야(Line of Sight)를 요구하지 않습니다. -->
+        <requireLineOfSight>true</requireLineOfSight>
+        <!-- 최소 사거리입니다. 0은 별도의 최소 사거리 제한이 없다는 뜻입니다. -->
+        <minRange>0</minRange>
+        <!-- 최대 사거리입니다. 9999로 사실상 맵 내 사거리 제한을 제거합니다. -->
+        <range>9999</range>
+        <!-- 한 번의 점사에서 발사할 발사체 개수입니다. -->
+        <burstShotCount>1</burstShotCount>
+        <!-- 발사 시 재생할 포격 발사 소리입니다. -->
+        <soundCast>Mortar_LaunchA</soundCast>
+        <!-- 발사 순간의 총구/포구 섬광 크기 배율입니다. -->
+        <muzzleFlashScale>16</muzzleFlashScale>
+
+        <!-- 이 Verb가 지정할 수 있는 대상의 유형을 설정합니다. -->
+        <targetParams>
+          <!-- 적 Pawn 등 Thing뿐 아니라 특정 지면 위치(Cell)도 표적으로 지정할 수 있습니다. -->
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+
+        <!-- 자동 표적 탐색 시 아군과 너무 가까운 표적을 피하도록 하는 반경입니다. -->
+        <ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
+      </li>
+    </verbs>
+  </ThingDef>
+
 </Defs>
