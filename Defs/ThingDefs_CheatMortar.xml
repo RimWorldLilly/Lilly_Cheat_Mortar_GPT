@@ -161,8 +161,6 @@
 
     <!-- 포신/무기 상호작용 시 재생하는 소리입니다. -->
     <soundInteract>Interact_Rifle</soundInteract>
-    <!-- 일반 아이템/무기 메뉴에서 이 포신을 숨깁니다. -->
-    <menuHidden>true</menuHidden>
     <!-- 포신 Thing이 바닥에 떨어질 때 제거되도록 합니다. -->
     <destroyOnDrop>true</destroyOnDrop>
     <!-- 거래 목록에 이 포신이 나타나지 않게 합니다. -->
