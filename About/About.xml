@@ -3,10 +3,36 @@
   <name>Lilly Cheat Mortar</name>
   <author>Lilly</author>
   <packageId>Lilly.CheatMortar</packageId>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
-  <description>A standalone cheat auto-turret inspired by the vanilla mortar. XML Def-only prototype.
+  <url>https://github.com/RimWorldLilly/Lilly_Cheat_Mortar_GPT</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>바닐라 박격포를 기반으로 별도의 자동 포탑 Def를 추가하는 RimWorld 1.7용 치트 모드 프로토타입입니다. 기존 바닐라 박격포를 덮어쓰지 않고 별도 건설물·포신·발사체 Def를 추가합니다.
 
-AI로 만들었고 내가 쓸려고 만든</description>
-<modVersion>1.0.21</modVersion></ModMetaData>
+[추가되는 콘텐츠]
+• 치트 자동 박격포 본체: 별도 DefName Lilly_CheatMortar를 사용하며 1x1 크기입니다. 강철 1개로 건설하고, 내구도는 매우 높으며 불이 붙지 않도록 설정되어 있습니다.
+• 전용 포신: 별도의 숨김 포신 Def를 본체에 연결합니다. 기본 포탑의 자동 표적 탐색·회전·발사 체계를 사용하도록 구성했습니다.
+• 전용 고폭 발사체: 바닐라 박격포 계열 그래픽과 폭발 발사체 클래스를 사용하며 별도 피해량과 폭발 반경을 설정합니다.
+• 발사 설정: 조준 준비 시간 0, 최소 사거리 0, 매우 긴 최대 사거리, 100%로 설정된 명중 관련 능력치를 사용합니다. 탄약 장전/재장전 컴포넌트를 추가하지 않는 구조입니다.
+
+[프로토타입 제한 및 주의]
+• 이 저장소는 C#이나 Harmony 없이 XML Def만 사용하는 초기 프로토타입입니다.
+• 바닐라 박격포의 포탄 발사·조준은 일반 자동 포탑의 표적 탐색 방식과 다를 수 있습니다. 자동 포탑에서 박격포 발사체가 의도대로 동작하는지는 실제 게임에서 확인해야 합니다.
+• XML만으로 폭발 반경 내 아군 안전 검사를 보장하지 않습니다. 자동 포탑이 적대 표적을 선택하더라도 폭발 피해가 아군에게 미치지 않는다고 보장할 수 없습니다.
+• 설치한 RimWorld 1.7에서 Def 상속, 그래픽 경로, 투사체 발사 및 탄약 소모 여부를 확인하고 Player.log의 XML 오류를 점검하세요. 검증된 완성품으로 간주하지 마세요.
+
+English
+An XML Def-only prototype that adds a separate cheat automatic turret inspired by the vanilla mortar. It does not replace the vanilla mortar.
+
+[Added Defs]
+• A separate 1x1 turret building named Lilly_CheatMortar, with a construction cost of one Steel, very high durability, and zero flammability.
+• A dedicated hidden turret-gun Def using the vanilla automatic-turret framework.
+• A dedicated explosive projectile with mortar-style graphics and custom damage/explosion settings.
+• Zero warmup, zero minimum range, very long maximum range, accuracy-related stats set to 100%, and no shell-loading/reload component.
+
+[Prototype limitations]
+This repository is an initial XML-only prototype with no C# project or Harmony dependency. Vanilla artillery targeting and automatic-turret targeting use different workflows, so the mortar projectile may not behave as expected when fired by an automatic turret. Pure Def XML also does not guarantee an ally-safety check for the blast radius.
+
+Test Def inheritance, texture paths, automatic targeting, projectile spawning, ammunition behavior, and XML errors in the installed RimWorld 1.7 build. This prototype is not claimed to be fully verified in-game.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Lilly_Cheat_Mortar_GPT#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.22</modVersion>
+</ModMetaData>
