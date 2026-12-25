@@ -1,3 +1,6 @@
+v1.0.27
+- [수정] About의 modVersion을 저장소 누적 커밋 수와 일치하도록 갱신
+
 v1.0.24
 - [수정] RimWorld 1.7의 VerbProperties에 없는 forcedMiss XML 필드 제거
 - [수정] 폭발성 발사체 검증 조건을 충족하면서 조준 셀을 유지하도록 forcedMissRadius를 0.5로 조정
