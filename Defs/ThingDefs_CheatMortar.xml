@@ -232,10 +232,9 @@
         <defaultProjectile>Lilly_CheatMortarProjectile</defaultProjectile>
         <!-- 포신 Verb 자체의 발사 준비 시간(초)입니다. 포탑 본체의 turretBurstWarmupTime과 별도 설정입니다. -->
         <warmupTime>0.0</warmupTime>
-        <!-- 폭발성 발사체는 바닐라 검증 규칙에 따라 강제 빗나감을 활성화해야 합니다. -->
-        <forcedMiss>true</forcedMiss>
-        <!-- 목표 지점에서 벗어나는 강제 빗나감 반경입니다. -->
-        <forcedMissRadius>0</forcedMissRadius>
+        <!-- RimWorld 1.7에서는 forcedMiss 필드를 사용하지 않습니다. 폭발성 발사체 Def 검증을 위해 양수로 지정합니다. -->
+        <forcedMissRadius>0.5</forcedMissRadius>
+        <!-- 실제 강제 빗나감은 반경이 0.5를 초과할 때만 적용되므로 0.5에서는 조준 셀을 유지합니다. -->
         <!-- 목표와 포탑 사이의 직접 시야(Line of Sight)를 요구하지 않습니다. -->
         <requireLineOfSight>false</requireLineOfSight>
         <!-- 최소 사거리입니다. 0은 별도의 최소 사거리 제한이 없다는 뜻입니다. -->
@@ -299,10 +298,9 @@
         <defaultProjectile>Lilly_CheatMortarDirectProjectile</defaultProjectile>
         <!-- 포신 Verb 자체의 발사 준비 시간(초)입니다. 포탑 본체의 turretBurstWarmupTime과 별도 설정입니다. -->
         <warmupTime>0.0</warmupTime>
-        <!-- 폭발성 발사체는 바닐라 검증 규칙에 따라 강제 빗나감을 활성화해야 합니다. -->
-        <forcedMiss>true</forcedMiss>
-        <!-- 목표 지점에서 벗어나는 강제 빗나감 반경입니다. -->
-        <forcedMissRadius>0</forcedMissRadius>
+        <!-- RimWorld 1.7에서는 forcedMiss 필드를 사용하지 않습니다. 폭발성 발사체 Def 검증을 위해 양수로 지정합니다. -->
+        <forcedMissRadius>0.5</forcedMissRadius>
+        <!-- 실제 강제 빗나감은 반경이 0.5를 초과할 때만 적용되므로 0.5에서는 조준 셀을 유지합니다. -->
         <!-- 목표와 포탑 사이의 직접 시야(Line of Sight)를 요구하지 않습니다. -->
         <requireLineOfSight>true</requireLineOfSight>
         <!-- 최소 사거리입니다. 0은 별도의 최소 사거리 제한이 없다는 뜻입니다. -->
