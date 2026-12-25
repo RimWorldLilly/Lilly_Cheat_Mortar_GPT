@@ -1,3 +1,7 @@
+v1.0.29
+- [라이선스] 자체 제작 저작물에 GNU GPL v3.0 only (GPL-3.0-only) 적용 및 정식 LICENSE 전문 추가
+- [문서/About] 한국어·영어 저작권 및 라이선스 고지와 LICENSE 전문 링크 추가
+
 v1.0.28
 - [수정] RimWorld 1.7 BuildingProperties에 존재하지 않는 turretTopGraphicPath 필드 제거
 - [수정] 포신 그래픽은 전용 포신 Def의 graphicData/texPath에서 지정하도록 정리
