@@ -95,8 +95,6 @@
     <!-- 자동 포탑 전용 설정입니다. -->
     <building>
       <!-- 이 포탑이 실제로 생성해 장착하는 내부 포신/무기 ThingDef입니다. -->
-<!-- 회전 포신에 사용할 원본 박격포 상단 텍스처 경로입니다. -->
-      <turretTopGraphicPath>Things/Building/Security/TurretMortar_Top</turretTopGraphicPath>
       <!-- 포탑이 표적을 찾은 뒤 포신 발사를 시작하기 전 대기하는 시간(초)입니다. -->
       <turretBurstWarmupTime>0.0</turretBurstWarmupTime>
       <!-- 발사를 마친 뒤 다음 사격을 시도하기 전 기다리는 시간(초)입니다. -->
@@ -151,7 +149,7 @@
     <!-- 본체의 turretGunDef가 참조하는 포신 Def의 고유 식별자입니다. -->
 <!-- 포신 Def의 표시 이름입니다. 메뉴에서 숨겨져 있어 일반 무기처럼 표시되지 않습니다. -->
 <!-- 포신의 설명입니다. -->
-<!-- 회전 포탑의 포신 텍스처 및 그래픽 유형입니다. 본체의 turretTopGraphicPath와 같은 원본 텍스처를 사용합니다. -->
+<!-- 회전 포탑의 포신 텍스처 및 그래픽 유형입니다. 포신 Def의 graphicData/texPath에서 원본 텍스처를 지정합니다. -->
     <graphicData>
       <!-- 게임 원본 박격포 회전 포신 텍스처 경로입니다. -->
       <texPath>Things/Building/Security/TurretMortar_Top</texPath>

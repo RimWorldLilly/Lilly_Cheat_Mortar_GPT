@@ -35,5 +35,5 @@ This repository is an initial XML-only prototype with no C# project or Harmony d
 Test Def inheritance, texture paths, automatic targeting, projectile spawning, ammunition behavior, and XML errors in the installed RimWorld 1.7 build. This prototype is not claimed to be fully verified in-game.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly_Cheat_Mortar_GPT#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.27</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.28</modVersion>
 </ModMetaData>
